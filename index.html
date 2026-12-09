@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jasper Masangcay | Business systems for small businesses</title>
-<meta name="description" content="Jasper Masangcay (JB Dev) builds point-of-sale, inventory and booking systems and websites for small businesses. 6+ years in web and e-commerce, 5 client projects live.">
+<title>Jasper Masangcay | Websites and business systems for small businesses</title>
+<meta name="description" content="Jasper Masangcay (JB Dev) is a full-stack developer with 6+ years of experience. He builds websites that bring in customer inquiries and custom booking, POS and inventory systems that replace manual work. Remote, any time zone.">
 <meta property="og:title" content="Jasper Masangcay | JB Dev">
-<meta property="og:description" content="POS, inventory and booking systems and websites for small businesses. 5 client projects live.">
+<meta property="og:description" content="Websites that bring in customers. Systems that run the daily work. Full-stack developer, 6+ years, remote.">
 <meta property="og:image" content="https://zwinkky.github.io/assets/pos-demo.jpg">
 <meta property="og:url" content="https://zwinkky.github.io/">
 <meta property="og:type" content="website">
@@ -42,36 +42,39 @@
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 
   /* Top bar */
-  .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; }
   .brand { font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-size: 1.125rem; }
-  .bar nav { display: flex; gap: 26px; }
+  .bar nav { display: flex; gap: 26px; margin-left: auto; }
   .bar nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
   .bar nav a:hover { color: var(--ink); }
+  .bar .pill { text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); white-space: nowrap; }
+  .bar .pill:hover { background: #22375A; }
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; padding-block: 56px 96px; }
   .hero h1 {
-    font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-    line-height: 1.02;
+    font-size: clamp(2.4rem, 4.9vw, 4rem);
+    line-height: 1.04;
     letter-spacing: -0.035em;
     font-weight: 800;
     margin: 0 0 28px;
-    max-width: 13ch;
+    max-width: 15ch;
   }
-  .hero .lede { font-size: 1.25rem; line-height: 1.55; color: var(--muted); max-width: 34ch; margin: 0 0 36px; }
+  .hero h1 span { display: block; }
+  .hero .lede { font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 44ch; margin: 0 0 36px; }
   .hero .lede strong { color: var(--ink); font-weight: 500; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none;
-    border: 2px solid var(--ink); min-height: 52px;
+    border: 2px solid var(--ink); min-height: 52px; font-family: inherit; font-size: inherit; cursor: pointer; background: transparent; color: inherit;
   }
   .btn.primary { background: var(--ink); color: var(--paper); }
   .btn.primary:hover { background: #22375A; border-color: #22375A; }
   .btn.ghost:hover { background: var(--paper); }
   .btn svg { width: 20px; height: 20px; }
   .avail { margin-top: 28px; color: var(--muted); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
-  .avail i { width: 10px; height: 10px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(28,124,84,.18); }
+  .avail i { width: 10px; height: 10px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(28,124,84,.18); flex: none; }
 
   /* Receipt */
   .slot { position: relative; padding-top: 14px; }
@@ -120,9 +123,10 @@
   .paper { background: var(--paper); }
   h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 14px; font-weight: 800; }
   .intro { color: var(--muted); font-size: 1.15rem; max-width: 56ch; margin: 0 0 56px; }
+  section[id], main[id] { scroll-margin-top: 12px; }
 
   /* Work */
-  .project { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
+  .project { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
   .project:first-of-type { border-top: 0; padding-top: 0; }
   .project.flip .shot { order: 2; }
   .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--counter); }
@@ -132,16 +136,21 @@
   .project p { margin: 0 0 14px; max-width: 54ch; }
   .project ul { margin: 0 0 18px; padding-left: 1.1em; max-width: 54ch; }
   .project li { margin-bottom: 6px; }
+  .project p.part { color: var(--muted); font-size: 0.95rem; }
+  .part strong { color: var(--ink); font-weight: 700; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .project ul.tags { padding-left: 0; }
   .tags li { font-size: 0.875rem; padding: 4px 12px; border-radius: 999px; background: var(--counter); margin: 0; }
   .link { font-weight: 700; text-underline-offset: 4px; }
   .project.solo { grid-template-columns: 1fr; }
 
   /* Services */
   .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
-  .service { padding: 28px 0; border-top: 2px solid var(--ink); }
-  .service h3 { font-size: 1.3rem; margin: 0 0 8px; letter-spacing: -0.015em; }
-  .service p { margin: 0; color: var(--muted); max-width: 46ch; }
+  .service { padding: 28px 0 32px; border-top: 2px solid var(--ink); }
+  .service h3 { font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.015em; }
+  .service .for { margin: 0 0 10px; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
+  .service p { margin: 0 0 12px; color: var(--muted); max-width: 46ch; }
+  .service .link { font-size: 0.95rem; }
 
   /* Process */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; }
@@ -155,24 +164,43 @@
   .steps p { margin: 0; color: var(--muted); }
   .note { margin-top: 48px; max-width: 64ch; padding: 20px 24px; border-left: 4px solid var(--live); background: var(--paper); }
 
-  /* Experience */
+  /* About and experience */
+  .about-text { max-width: 62ch; margin: 0 0 56px; }
+  .about-text p { margin: 0 0 16px; }
+  .about-text p:first-child { font-size: 1.2rem; line-height: 1.55; }
+  h3.sub { font-size: 1.15rem; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
   .jobs { margin: 0; padding: 0; list-style: none; }
   .jobs li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
   .jobs .yrs { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .jobs h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .jobs h4 { margin: 0 0 4px; font-size: 1.15rem; }
   .jobs p { margin: 0; color: var(--muted); max-width: 64ch; }
   .skills { margin-top: 40px; display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+  .skills .yrs { color: var(--muted); }
   .skills p { margin: 0 0 10px; }
 
   /* Contact */
   .contact { background: var(--ink); color: var(--paper); }
-  .contact h2 { max-width: 18ch; }
-  .contact .intro { color: #B9C3D1; }
+  .contact h2 { max-width: 20ch; }
+  .contact .intro { color: #B9C3D1; margin-bottom: 40px; }
   .contact .btn { border-color: var(--paper); }
   .contact .btn.primary { background: var(--paper); color: var(--ink); }
   .contact .btn.primary:hover { background: var(--counter); border-color: var(--counter); }
   .contact .btn.ghost:hover { background: rgba(255,255,255,.08); }
-  .contact dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 48px 0 0; color: #B9C3D1; }
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; }
+  .inquiry { display: grid; gap: 18px; }
+  .inquiry label { display: grid; gap: 6px; font-weight: 500; }
+  .inquiry .opt { color: #B9C3D1; font-weight: 400; }
+  .inquiry input, .inquiry textarea {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 2px solid transparent; border-radius: 10px; padding: 12px 14px; width: 100%;
+  }
+  .inquiry textarea { min-height: 150px; resize: vertical; }
+  .inquiry input:focus-visible, .inquiry textarea:focus-visible { outline: 3px solid #7FD6AE; outline-offset: 2px; }
+  .inquiry .btn { justify-self: start; }
+  .inquiry .hint { margin: 0; color: #B9C3D1; font-size: 0.9rem; }
+  .direct h3 { margin: 0 0 14px; font-size: 1.15rem; }
+  .direct .actions { margin-bottom: 32px; }
+  .contact dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; color: #B9C3D1; }
   .contact dt { color: var(--paper); font-weight: 500; }
   .contact dd { margin: 0; overflow-wrap: anywhere; }
   footer { background: var(--ink); color: #8E9AAB; padding: 24px 0 40px; font-size: 0.9rem; border-top: 1px solid #26385A; }
@@ -225,7 +253,8 @@
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 24px; }
     .slot { max-width: 380px; }
-    .project, .services { grid-template-columns: 1fr; gap: 24px; }
+    .project, .services, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+    .contact-grid { gap: 48px; }
     .project.flip .shot { order: 0; }
     .steps { grid-template-columns: 1fr 1fr; }
     .bar nav { display: none; }
@@ -236,6 +265,7 @@
     .receipt { font-size: 0.78rem; padding: 22px 16px 30px; }
     .steps { grid-template-columns: 1fr; }
     .jobs li, .skills { grid-template-columns: 1fr; gap: 4px; }
+    .bar .pill { padding: 8px 14px; font-size: 0.9rem; }
   }
 </style>
 </head>
@@ -246,38 +276,36 @@
   <nav aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#services">Services</a>
-    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <a class="pill" href="#contact">Discuss your project</a>
 </header>
 
 <main id="top">
   <div class="wrap hero">
     <div>
-      <h1>I build the systems that run your shop.</h1>
-      <p class="lede">I'm Jasper, a web developer in the Philippines. I make <strong>point-of-sale, inventory and booking systems</strong> for small businesses that have outgrown notebooks and spreadsheets, and I hand them over ready to use on the phones and tablets you already have.</p>
+      <h1><span>Websites that bring in customers.</span> <span>Systems that run the daily work.</span></h1>
+      <p class="lede">I'm Jasper, a full-stack developer with six years of experience. I build <strong>business websites that bring in inquiries</strong>, and <strong>custom booking, POS and inventory systems</strong> that replace spreadsheets and manual work. I handle everything from the first conversation to launch and handover.</p>
       <div class="actions">
-        <a class="btn primary" href="https://wa.me/639515891518">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
-          Message me on WhatsApp
-        </a>
-        <a class="btn ghost" href="#work">See the systems</a>
+        <a class="btn primary" href="#contact">Discuss your project</a>
+        <a class="btn ghost" href="#work">View my work</a>
       </div>
-      <p class="avail"><i aria-hidden="true"></i>Taking new projects for December 2026</p>
+      <p class="avail"><i aria-hidden="true"></i>Open for new projects. Remote, any time zone.</p>
     </div>
 
     <div class="slot" aria-label="Summary of recent work, styled as a printed receipt">
       <div class="feed">
-<div class="receipt"><span class="c big"><b>JB DEV</b></span><span class="c">Web systems for small business</span><span class="c">Quezon, Philippines</span>
+<div class="receipt"><span class="c big"><b>JB DEV</b></span><span class="c">Websites and business systems</span><span class="c">Quezon, Philippines</span>
 --------------------------------
-2026-12-05            Order #005
+2026-12-09            Order #005
 --------------------------------
 <b>ITEM                         QTY</b>
-Restaurant POS + payroll       1
-Retail POS + BT printer        1
+Cleaning company website       1
 Burger shop back-office        1
 Car rental booking site        1
-Cleaning company website       1
+Restaurant POS + payroll       1
+Retail POS + BT printer        1
 --------------------------------
 Build time               9 weeks
 Experience              6+ years
@@ -293,8 +321,8 @@ Businesses served              5
 
   <section id="work" class="paper">
     <div class="wrap">
-      <h2>Running in real businesses</h2>
-      <p class="intro">Four custom systems and one website for five small businesses, built between October and December 2026. Each one was planned with the owner, built in steps and deployed for their staff or customers to use.</p>
+      <h2>Selected work</h2>
+      <p class="intro">A cleaning company in Calgary, restaurants, a shop, a car rental business and an online store. Each project started with a problem the owner described to me.</p>
 
       <div class="work">
         <aside class="tape" aria-hidden="true">
@@ -303,11 +331,12 @@ Businesses served              5
             <span class="c">Order #005, continued</span>
             <i class="rule"></i>
             <div class="row"><b>ITEM</b><b>STATUS</b></div>
+            <div class="line" data-live="1"><div><span>Cleaning website</span><b>LIVE</b></div></div>
             <div class="line" data-live="1"><div><span>Burger shop POS</span><b>LIVE</b></div></div>
             <div class="line" data-live="1"><div><span>Car rental site</span><b>LIVE</b></div></div>
             <div class="line" data-live="1"><div><span>Restaurant POS</span><b>LIVE</b></div></div>
-            <div class="line" data-live="1"><div><span>Cleaning website</span><b>LIVE</b></div></div>
             <div class="line" data-live="1"><div><span>Oil shop POS</span><b>LIVE</b></div></div>
+            <div class="line"><div><span>Pets Club</span><b>DELIVERED</b></div></div>
             <div class="line"><div><span>Metro Mart POS</span><b>DEMO</b></div></div>
             <i class="rule"></i>
             <div class="row"><b>TOTAL</b><b id="tot">0 LIVE</b></div>
@@ -316,7 +345,24 @@ Businesses served              5
         </aside>
         <div class="projects">
 
-      <article class="project">
+      <article class="project" id="yclean">
+        <div class="shot"><img src="assets/yclean.jpg" width="800" height="499" alt="Y Clean home page with the headline A cleaner space. A better workplace, and photos of office cleaning"></div>
+        <div>
+          <h3>Y Clean</h3>
+          <p class="kind">Commercial cleaning company in Calgary, Canada: website that brings in requests</p>
+          <p>A new cleaning company that found clients through word of mouth and Facebook needed a website that brings in requests from local offices.</p>
+          <ul>
+            <li>Each service lists the exact tasks done, room by room, so a visitor knows what they are getting</li>
+            <li>A free site-visit request form that emails the owner, with checks that keep spam and bots out</li>
+            <li>Scores 100 on all four Lighthouse checks (speed, accessibility, best practices and SEO), on mobile and desktop</li>
+          </ul>
+          <p class="part"><strong>My part:</strong> I planned, built and launched the whole site.</p>
+          <ul class="tags"><li>Astro</li><li>TypeScript</li><li>Resend</li><li>Vercel</li></ul>
+          <a class="link" href="https://y-clean-website.vercel.app">Open the website</a>
+        </div>
+      </article>
+
+      <article class="project flip" id="fatcow">
         <div class="shot"><img src="assets/fatcow.jpg" width="800" height="499" alt="The Fat Cow sign-in screen in the restaurant's orange brand colour"></div>
         <div>
           <h3>The Fat Cow Burgers</h3>
@@ -324,73 +370,84 @@ Businesses served              5
           <p>The owner wanted to see sales, stock and cash from his phone, while cashiers rang up orders on a tablet.</p>
           <ul>
             <li>Dine-in, take-out and delivery orders with add-ons and item notes</li>
-            <li>Cash shifts with an end-of-day count and variance report</li>
-            <li>Ingredients deduct automatically from each burger's recipe</li>
-            <li>Owner, manager and cashier roles; voids need a manager PIN</li>
+            <li>Cash shifts with an end-of-day count and a report that shows any difference, plus CSV exports</li>
+            <li>Ingredients come off stock automatically from each burger's recipe</li>
+            <li>Owner, manager and cashier roles, enforced in the app and in the database; a void needs a manager PIN</li>
+            <li>Checkout, voids and shift closing save completely or not at all, so sales and stock never disagree</li>
           </ul>
+          <p class="part"><strong>My part:</strong> I planned it with the owner, built it, deployed it and handed it over.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Vercel</li></ul>
         </div>
       </article>
 
-      <article class="project flip">
+      <article class="project" id="carrental">
         <div class="shot"><img src="assets/car-rental.jpg" width="800" height="499" alt="Car rental booking page listing a pickup and a van with daily rates in pesos"></div>
         <div>
           <h3>Car rental booking system</h3>
           <p class="kind">Car rental business that takes bookings through Facebook</p>
           <p>Bookings lived in a Google Sheet, and the same car sometimes got booked twice. Customers now pick a car, see free dates and send a request from the link on the Facebook page.</p>
           <ul>
-            <li>The database itself blocks double bookings</li>
-            <li>Customers upload GCash or bank payment screenshots; the owner gets a phone notification</li>
-            <li>Printable rental contracts, car check-out and check-in photos</li>
-            <li>Renter IDs kept in private storage, in line with the Data Privacy Act</li>
+            <li>Two customers cannot book the same vehicle for overlapping dates; the database itself refuses it</li>
+            <li>Customers upload GCash or bank payment screenshots; the owner gets a phone notification and a daily booking summary</li>
+            <li>Printable PDF rental contracts, and check-out and check-in records for each vehicle</li>
+            <li>Renter IDs kept in private storage, in line with the Philippine Data Privacy Act</li>
           </ul>
+          <p class="part"><strong>My part:</strong> I planned it with the owner, built it, deployed it and handed it over.</p>
           <ul class="tags"><li>Next.js</li><li>Postgres (Neon)</li><li>Drizzle</li><li>Web push</li></ul>
           <a class="link" href="https://car-booking-app-murex.vercel.app">Open the booking site</a>
         </div>
       </article>
 
-      <article class="project">
+      <article class="project flip" id="inam">
         <div class="shot"><img src="assets/inam.jpg" width="800" height="499" alt="Inam sign-in screen with the restaurant's white brush-script logo on brick red"></div>
         <div>
           <h3>Inam Resto</h3>
           <p class="kind">Restaurant: point of sale, stock and payroll</p>
           <p>Cashiers ring up orders on Android tablets, and the owner tracks stock, expenses and staff pay in the same system. In daily use since October 2026.</p>
           <ul>
-            <li>Keeps taking orders when the internet drops, then sends them once it's back</li>
-            <li>Ingredients deduct from each dish's recipe</li>
-            <li>Staff time-in and payroll, plus an expense log</li>
-            <li>Voids need a manager PIN, and every change goes in an audit log</li>
+            <li>Keeps taking orders when the internet drops, then sends them safely once it's back</li>
+            <li>Installs on an Android tablet like an app</li>
+            <li>Staff time-in with payroll rules, plus an expense log</li>
+            <li>Voids need a manager PIN that locks after wrong tries, and every change goes in an audit log</li>
+            <li>Error alerts, a health check and backups run in the background</li>
           </ul>
+          <p class="part"><strong>My part:</strong> I built it and deployed it.</p>
           <ul class="tags"><li>Next.js</li><li>Prisma</li><li>Postgres</li><li>Offline PWA</li></ul>
         </div>
       </article>
 
-      <article class="project flip">
-        <div class="shot"><img src="assets/yclean.jpg" width="800" height="499" alt="Y Clean home page with the headline A cleaner space. A better workplace, and photos of office cleaning"></div>
-        <div>
-          <h3>Y Clean</h3>
-          <p class="kind">Commercial cleaning company in Calgary, Canada: website</p>
-          <p>A new cleaning business that found clients through word of mouth and Facebook needed a site that brings in requests from local offices.</p>
-          <ul>
-            <li>Each service lists the exact tasks done, room by room</li>
-            <li>A free site-visit request form that emails the owner, with bot and spam checks</li>
-            <li>Scores 100 on all four Lighthouse checks, on mobile and desktop</li>
-          </ul>
-          <ul class="tags"><li>Astro</li><li>TypeScript</li><li>Resend</li><li>Vercel</li></ul>
-          <a class="link" href="https://y-clean-website.vercel.app">Open the website</a>
-        </div>
-      </article>
-
-      <article class="project solo">
+      <article class="project solo" id="oilshop">
         <div>
           <h3>Oil shop POS with receipt printer</h3>
           <p class="kind">Retail store selling oil products per piece</p>
-          <p>Big-button POS for non-technical staff that prints 58mm receipts over Bluetooth from an Android tablet, with stock alerts and a sales dashboard.</p>
+          <p>The shop needed a quick way to ring up sales, track stock and see what is running low, using staff who are not technical.</p>
+          <ul>
+            <li>Big-button checkout that new staff can pick up quickly</li>
+            <li>Prints 58mm receipts over Bluetooth from an Android tablet</li>
+            <li>Stock history, low-stock alerts and a sales dashboard</li>
+          </ul>
+          <p class="part"><strong>My part:</strong> I built it and moved it to the client's own accounts at handover.</p>
           <ul class="tags"><li>Next.js</li><li>Supabase</li><li>Web Bluetooth</li><li>ESC/POS</li></ul>
         </div>
       </article>
 
-      <article class="project flip">
+      <article class="project" id="petsclub">
+        <div class="shot"><img src="assets/petsclub.jpg" width="800" height="500" alt="The Pets Club Shopify store home page with pet treats and supplements, a cat and a dog, and a Shop Now button" loading="lazy"></div>
+        <div>
+          <h3>The Pets Club</h3>
+          <p class="kind">Pet treats and supplements: Shopify store and Shopee shop</p>
+          <p>A pet products business needed a custom online store and help running a large product catalog.</p>
+          <ul>
+            <li>Custom Shopify store with Xendit payments, product reviews and subscriptions</li>
+            <li>The store loads about 60% faster after my changes</li>
+            <li>I ran their Shopee shop of 100+ products, and sales grew about 40% during the campaigns I ran</li>
+          </ul>
+          <p class="part"><strong>My part:</strong> I built the Shopify store, ran the Shopee shop, then handed both to the client's team.</p>
+          <ul class="tags"><li>Shopify</li><li>Liquid</li><li>Xendit</li></ul>
+        </div>
+      </article>
+
+      <article class="project flip" id="demo">
         <div class="shot"><img src="assets/pos-demo.jpg" width="800" height="499" alt="Metro Mart demo dashboard with sales cards and a 30-day sales chart"></div>
         <div>
           <h3>Try it yourself: Metro Mart demo</h3>
@@ -407,24 +464,32 @@ Businesses served              5
 
   <section id="services">
     <div class="wrap">
-      <h2>What I can build for you</h2>
-      <p class="intro">Made for how your business already works: your prices in pesos, your staff on their phones, your receipts on your printer.</p>
+      <h2>How I can help</h2>
+      <p class="intro">Pick the problem you have. I build what fixes it and explain it in plain words.</p>
       <div class="services">
         <div class="service">
-          <h3>Point of sale and inventory</h3>
-          <p>For restaurants, cafés, retail and sari-sari stores. Sales, receipts, stock counts, shifts and daily reports.</p>
+          <h3>Get more customer inquiries</h3>
+          <p class="for">For cleaning companies and other service businesses</p>
+          <p>A mobile-friendly website with a clear page for each service, a quote or site-visit request form that emails you, basic on-page SEO and fast load times.</p>
+          <a class="link" href="#yclean">See the Y Clean website</a>
         </div>
         <div class="service">
-          <h3>Booking and reservations</h3>
-          <p>For rentals, salons, clinics and resorts. Customers book online, you confirm, nothing gets double-booked.</p>
+          <h3>Replace spreadsheets and paperwork</h3>
+          <p class="for">For restaurants, shops, rentals and small operators</p>
+          <p>Point of sale, bookings and orders, inventory and stock history, staff time-in and payroll, sales reports with CSV export, and roles so each person sees only what they should.</p>
+          <a class="link" href="#fatcow">See the Fat Cow system</a>
         </div>
         <div class="service">
-          <h3>Websites and online stores</h3>
-          <p>Business websites that bring in enquiries, and Shopify or custom stores with GCash, Xendit or Stripe payments. Six years of web and e-commerce builds behind this.</p>
+          <h3>Improve your online store</h3>
+          <p class="for">For Shopify and WooCommerce sellers</p>
+          <p>Store customization, payment integrations, subscriptions and product reviews, faster page loads and help with day-to-day product management.</p>
+          <a class="link" href="#petsclub">See The Pets Club</a>
         </div>
         <div class="service">
-          <h3>Custom web apps and automation</h3>
-          <p>Replace a messy spreadsheet with a simple app, or connect the tools you use so the busywork runs itself.</p>
+          <h3>Get a developer you can rely on</h3>
+          <p class="for">For agencies and businesses with an ongoing site or app</p>
+          <p>New features, bug fixes, API and database work, deployment and maintenance, front end and back end. Six years of client delivery at GuavaTek behind it.</p>
+          <a class="link" href="#about">Read more about me</a>
         </div>
       </div>
     </div>
@@ -444,19 +509,24 @@ Businesses served              5
     </div>
   </section>
 
-  <section id="experience">
+  <section id="about">
     <div class="wrap">
-      <h2>Experience</h2>
-      <p class="intro">Six years building websites and online stores for clients around the world, then a move into custom business systems.</p>
+      <h2>About me</h2>
+      <div class="about-text">
+        <p>I'm Jasper Masangcay, a full-stack developer in Lucena City, Philippines. I have built websites, online stores and web apps for clients for more than six years.</p>
+        <p>For six years at GuavaTek I worked for clients around the world, growing from developer to senior developer. I led junior developers, reviewed their code and ran projects from requirements and wireframes through launch and support. Since late 2026 I work on my own as JB Dev.</p>
+        <p>I work remotely and I am comfortable with any time zone. I explain things in plain words, and I can plan, build, deploy and hand over a project on my own.</p>
+      </div>
+      <h3 class="sub">Experience</h3>
       <ul class="jobs">
-        <li><span class="yrs">2026 to now</span><div><h3>Independent developer, JB Dev</h3><p>Custom POS, inventory and booking systems for Philippine small businesses, built with Next.js, TypeScript and Postgres. Also a lead website for a commercial cleaning company in Calgary, Canada.</p></div></li>
-        <li><span class="yrs">2018 to 2024</span><div><h3>Senior web developer, GuavaTek</h3><p>Grew from developer to senior. Led junior developers and code reviews, and ran full projects for global clients from requirements to launch and support. Handled hosting end to end too: servers in cPanel, domains in Namecheap, email accounts and forwarders, then building, testing and deploying each site.</p></div></li>
-        <li><span class="yrs">2024, 2 months</span><div><h3>Node.js developer (contract), CPRO Gaming</h3><p>Dynamic pricing platform with live sliders and server options, Stripe checkout and automated order emails.</p></div></li>
-        <li><span class="yrs">2023, 2 months</span><div><h3>Shopify developer and Shopee store manager (contract), The Pets Club</h3><p>Custom Shopify store with Xendit payments, reviews and subscriptions, about 60% faster. Ran their 100+ product Shopee store and grew sales by about 40% before handing it over to their team.</p></div></li>
-        <li><span class="yrs">2022</span><div><h3>Web content manager, Baba Mahmoud Restaurant</h3><p>WordPress content, plugins, on-page SEO and site speed.</p></div></li>
+        <li><span class="yrs">2026 to now</span><div><h4>Independent developer, JB Dev</h4><p>Custom POS, inventory and booking systems for small businesses in the Philippines, and a lead website for a commercial cleaning company in Calgary, Canada.</p></div></li>
+        <li><span class="yrs">2018 to 2024</span><div><h4>Senior web developer, GuavaTek</h4><p>Led junior developers and code reviews, and delivered websites and online stores for global clients. Handled hosting end to end too: servers in cPanel, domains in Namecheap, email accounts and forwarders, then building, testing and deploying each site.</p></div></li>
+        <li><span class="yrs">2024, 2 months</span><div><h4>Node.js developer (contract), CPRO Gaming</h4><p>Dynamic pricing platform with live sliders and server options, Stripe checkout and automated order emails.</p></div></li>
+        <li><span class="yrs">2023, 2 months</span><div><h4>Shopify developer and Shopee store manager (contract), The Pets Club</h4><p>Custom Shopify store with Xendit payments, reviews and subscriptions, about 60% faster. Ran their 100+ product Shopee store and grew sales by about 40% before handing it over to their team.</p></div></li>
+        <li><span class="yrs">2022</span><div><h4>Web content manager, Baba Mahmoud Restaurant</h4><p>WordPress content, plugins, on-page SEO and site speed.</p></div></li>
       </ul>
       <div class="skills">
-        <span class="yrs" style="color:var(--muted)">Tools</span>
+        <span class="yrs">Tools</span>
         <div>
           <p><strong>Now:</strong> Next.js, React, TypeScript, Tailwind, Astro, Postgres, Supabase, Prisma, Drizzle, Vercel</p>
           <p><strong>Also:</strong> Node.js, Express, Shopify and Liquid, WordPress, PHP, cPanel, Namecheap, Stripe, Xendit, SEO, Canva</p>
@@ -467,25 +537,47 @@ Businesses served              5
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2>Tell me what's slowing your business down.</h2>
-      <p class="intro">Send a message about how you run things today. I'll reply within a day with what I'd build and a price.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://wa.me/639515891518">Message me on WhatsApp</a>
-        <a class="btn ghost" href="mailto:jasperbryanmasangcay@gmail.com">Send an email</a>
+      <h2>Have a business process you want to improve? Let's discuss it.</h2>
+      <p class="intro">Tell me how you run things today and what slows you down. I'll reply within a day with what I'd build and a price.</p>
+      <div class="contact-grid">
+        <form class="inquiry" id="inquiry" action="mailto:jasperbryanmasangcay@gmail.com" method="post" enctype="text/plain">
+          <label>Your name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Your email
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label><span>Your business or website <span class="opt">(optional)</span></span>
+            <input type="text" name="business" autocomplete="organization">
+          </label>
+          <label>What would you like to improve?
+            <textarea name="message" required></textarea>
+          </label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn primary" type="submit">Send inquiry</button>
+          <p class="hint" id="inquiry-status" role="status">I read every message myself and reply within a day.</p>
+        </form>
+        <div class="direct">
+          <h3>Or reach me directly</h3>
+          <div class="actions">
+            <a class="btn primary" href="https://wa.me/639515891518">Message me on WhatsApp</a>
+            <a class="btn ghost" href="mailto:jasperbryanmasangcay@gmail.com">Send an email</a>
+          </div>
+          <dl>
+            <dt>Email</dt><dd><a href="mailto:jasperbryanmasangcay@gmail.com">jasperbryanmasangcay@gmail.com</a></dd>
+            <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jasper-masangcay-680143238">Jasper Masangcay</a></dd>
+            <dt>Telegram</dt><dd><a href="https://t.me/jasperdev96">@jasperdev96</a></dd>
+            <dt>Facebook</dt><dd><a href="https://www.facebook.com/jasper.masangcay.5/">jasper.masangcay.5</a></dd>
+            <dt>References</dt><dd>Available on request</dd>
+          </dl>
+        </div>
       </div>
-      <dl>
-        <dt>Email</dt><dd><a href="mailto:jasperbryanmasangcay@gmail.com">jasperbryanmasangcay@gmail.com</a></dd>
-        <dt>Telegram</dt><dd><a href="https://t.me/jasperdev96">@jasperdev96</a></dd>
-        <dt>Facebook</dt><dd><a href="https://www.facebook.com/jasper.masangcay.5/">jasper.masangcay.5</a></dd>
-        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jasper-masangcay-680143238">Jasper Masangcay</a></dd>
-        <dt>References</dt><dd>Available on request</dd>
-      </dl>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Jasper Masangcay, Quezon, Philippines. Remote work worldwide.</div>
+  <div class="wrap">Jasper Masangcay, Lucena City, Quezon, Philippines. Remote work worldwide.</div>
 </footer>
 
 
@@ -524,6 +616,60 @@ Businesses served              5
     });
   }, { rootMargin: '-35% 0px -45% 0px' });
   articles.forEach((a) => io.observe(a));
+})();
+
+/* Inquiry form: sends through FormSubmit (free) and falls back to the visitor's email app */
+(() => {
+  const form = document.getElementById('inquiry');
+  const status = document.getElementById('inquiry-status');
+  if (!form) return;
+  const TO = 'jasperbryanmasangcay@gmail.com';
+  const button = form.querySelector('button[type=submit]');
+
+  function openEmailApp(f) {
+    const lines = [
+      'Name: ' + f.get('name'),
+      'Email: ' + f.get('email'),
+      f.get('business') ? 'Business or website: ' + f.get('business') : '',
+      '',
+      f.get('message')
+    ].filter((l, i) => l !== '' || i === 3);
+    const subject = 'Project inquiry from ' + f.get('name');
+    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    button.disabled = true;
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: f.get('name'),
+          email: f.get('email'),
+          business: f.get('business') || '(not given)',
+          message: f.get('message'),
+          _subject: 'Portfolio inquiry from ' + f.get('name'),
+          _replyto: f.get('email'),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: f.get('_honey') || ''
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || String(data.success) !== 'true') throw new Error('not sent');
+      form.reset();
+      status.textContent = 'Thanks, your message is sent. I will reply within a day.';
+    } catch (err) {
+      status.textContent = 'The form could not send directly, so your email app is opening instead.';
+      openEmailApp(f);
+    } finally {
+      button.disabled = false;
+    }
+  });
 })();
 </script>
 </body>
