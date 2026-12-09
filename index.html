@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root {
     --counter: #E7EBEF;
@@ -176,6 +177,50 @@
   .contact dd { margin: 0; overflow-wrap: anywhere; }
   footer { background: var(--ink); color: #8E9AAB; padding: 24px 0 40px; font-size: 0.9rem; border-top: 1px solid #26385A; }
 
+  /* Paper texture and torn edges */
+  :root {
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .082 0 0 0 0 .137 0 0 0 0 .227 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .paper { position: relative; background: var(--paper) var(--grain); }
+  .paper::after { /* torn bottom edge, same cut as the hero receipt */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; z-index: 2;
+    background: var(--paper) var(--grain);
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
+  }
+
+  /* Work: an order tape that prints a line for each project as you scroll */
+  .tape { display: none; }
+  @media (min-width: 1180px) {
+    .work { display: grid; grid-template-columns: 204px minmax(0, 1fr); gap: 0 40px; }
+    .work .project { gap: 36px; }
+    .tape { display: block; position: sticky; top: 28px; align-self: start; padding-top: 14px; filter: drop-shadow(0 14px 18px rgba(21,35,58,.16)); }
+    .tape::before { /* printer mouth */
+      content: ""; position: absolute; top: 0; left: -10px; right: -10px; height: 16px;
+      background: var(--ink); border-radius: 9px; z-index: 2;
+    }
+    .roll {
+      position: relative; margin: 0 6px; padding: 26px 14px 30px; background: #FBFCFD;
+      font: 0.74rem/1.55 var(--mono); color: var(--ink);
+      -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
+                    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
+              mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
+                    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
+    }
+    .roll .c { display: block; text-align: center; }
+    .roll .big { font-size: 0.86rem; }
+    .roll .rule { display: block; height: 0; margin: 8px 0; border-top: 1px dashed #8B96A6; }
+    .roll .row, .roll .line > div { display: flex; justify-content: space-between; gap: 10px; }
+    .roll .line { display: grid; grid-template-rows: 1fr; }
+    .roll .line > div { min-height: 0; overflow: hidden; }
+    .roll .thanks { margin-top: 12px; color: var(--muted); }
+    .js .roll .line { grid-template-rows: 0fr; transition: grid-template-rows .5s steps(4, end); }
+    .js .roll .line.on { grid-template-rows: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .roll .line { transition: none; }
+  }
+
   /* Responsive */
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 24px; }
@@ -250,6 +295,26 @@ Businesses served              5
     <div class="wrap">
       <h2>Running in real businesses</h2>
       <p class="intro">Four custom systems and one website for five small businesses, built between October and December 2026. Each one was planned with the owner, built in steps and deployed for their staff or customers to use.</p>
+
+      <div class="work">
+        <aside class="tape" aria-hidden="true">
+          <div class="roll">
+            <span class="c big"><b>JB DEV</b></span>
+            <span class="c">Order #005, continued</span>
+            <i class="rule"></i>
+            <div class="row"><b>ITEM</b><b>STATUS</b></div>
+            <div class="line" data-live="1"><div><span>Burger shop POS</span><b>LIVE</b></div></div>
+            <div class="line" data-live="1"><div><span>Car rental site</span><b>LIVE</b></div></div>
+            <div class="line" data-live="1"><div><span>Restaurant POS</span><b>LIVE</b></div></div>
+            <div class="line" data-live="1"><div><span>Cleaning website</span><b>LIVE</b></div></div>
+            <div class="line" data-live="1"><div><span>Oil shop POS</span><b>LIVE</b></div></div>
+            <div class="line"><div><span>Metro Mart POS</span><b>DEMO</b></div></div>
+            <i class="rule"></i>
+            <div class="row"><b>TOTAL</b><b id="tot">0 LIVE</b></div>
+            <div class="line"><div><span class="c thanks" style="width:100%">Thank you! Your order is next.</span></div></div>
+          </div>
+        </aside>
+        <div class="projects">
 
       <article class="project">
         <div class="shot"><img src="assets/fatcow.jpg" width="800" height="499" alt="The Fat Cow sign-in screen in the restaurant's orange brand colour"></div>
@@ -335,6 +400,8 @@ Businesses served              5
           <a class="link" href="https://store-system-demo.vercel.app">Open the live demo</a>
         </div>
       </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -421,5 +488,43 @@ Businesses served              5
   <div class="wrap">Jasper Masangcay, Quezon, Philippines. Remote work worldwide.</div>
 </footer>
 
+
+<script>
+(() => {
+  const lines = [...document.querySelectorAll('.tape .line')];
+  const total = document.getElementById('tot');
+  const articles = [...document.querySelectorAll('.work .project')];
+  if (!lines.length || !total) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let next = 0, live = 0, queue = [], busy = false;
+
+  function drain() {
+    if (busy) return;
+    busy = true;
+    (function step() {
+      const i = queue.shift();
+      if (i === undefined) { busy = false; return; }
+      lines[i].classList.add('on');
+      if (lines[i].dataset.live) { live++; total.textContent = live + ' LIVE'; }
+      setTimeout(step, reduce ? 0 : 220);
+    })();
+  }
+  function print(upTo) {
+    for (let i = next; i <= upTo && i < lines.length; i++) queue.push(i);
+    next = Math.max(next, upTo + 1);
+    drain();
+  }
+
+  if (reduce) { print(lines.length - 1); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const i = articles.indexOf(e.target);
+      print(i === articles.length - 1 ? lines.length - 1 : i);
+    });
+  }, { rootMargin: '-35% 0px -45% 0px' });
+  articles.forEach((a) => io.observe(a));
+})();
+</script>
 </body>
 </html>
